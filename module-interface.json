@@ -1,7 +1,7 @@
 {
   "format": 1,
   "interfaceVersion": 1,
-  "path": "Status.WBSps.ca",
+  "path": "SUB MODULE - Status.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
     "commit": "db1b52c5c038396cba1c11b8185f8997b133ad0b"
@@ -11,7 +11,7 @@
       "src/core/escape-markup"
     ],
     "otherModules": [
-      "Faders.WBSps.ca/web/faders"
+      "SUB MODULE - Faders.WBSps.ca/web/faders"
     ],
     "packages": [],
     "audioTapWorkspace": [],

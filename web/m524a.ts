@@ -18,10 +18,10 @@
  * typed is `EXIT`: it lets go of the pick. The lower window: `SWITCHER SOURCE` (the pick's source), `MODE` (A number ·
  * B number), `PRE-SET` (the number typed), `CH/GRP` (the pick).
  *
- * Used by: Faders.WBSps.ca/web/index.ts (in the place before each CHANNELS module of FADER ROUTE). Style: m524a.css.
+ * Used by: SUB MODULE - Faders.WBSps.ca/web/index.ts (in the place before each CHANNELS module of FADER ROUTE). Style: m524a.css.
  */
 
-import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
+import { faders, CHANNELS } from '../../SUB MODULE - Faders.WBSps.ca/web/faders';
 import { GLASS, glassStart } from './m526';
 import { escapeMarkup } from '../../src/core/escape-markup';
 

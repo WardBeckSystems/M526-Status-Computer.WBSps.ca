@@ -18,11 +18,11 @@
  *   itself", "so selecting 1. open up the WHOLE signal path based on the SDP"): it opens `CH PATH`, that channel's whole
  *   signal path (src/views/channel-path-view.ts), through the event 'xtm-channel-path' (src/app/lower-unit-switcher.ts).
  *
- * The module has no other key. Used by: Faders.WBSps.ca/web/index.ts (in the place before each CHANNELS module).
+ * The module has no other key. Used by: SUB MODULE - Faders.WBSps.ca/web/index.ts (in the place before each CHANNELS module).
  * Style: m526.css.
  */
 
-import { faders, CHANNELS } from '../../Faders.WBSps.ca/web/faders';
+import { faders, CHANNELS } from '../../SUB MODULE - Faders.WBSps.ca/web/faders';
 import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The channels on the glass. */
