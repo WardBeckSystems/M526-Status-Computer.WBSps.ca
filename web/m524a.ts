@@ -29,6 +29,28 @@ import { escapeMarkup } from '../../src/core/escape-markup';
 /** Field names `n` (the picked number), `A` and `B` (the GCA groups) kept short: this file is loaded at launch and the minifier keeps property names (held: launch size). */
 const pick: { kind: 'ch' | 'sg'; n: number; typed: string; A: number; B: number } = { kind: 'ch', n: 0, typed: '', A: 1, B: 2 };
 const SUB_GROUPS = 8;
+/** The channels of one console bank (SUB MODULE - Channels.WBSps.ca/web/channels.ts BANK). */
+const BANK_WIDTH = 8;
+/** The banks on screen, each with the domain and the colour of the bucket that shows it (channels.ts says them). */
+let banksShown = new Map<number, { domain: string; ink: string }>();
+
+/**
+ * Colours the numbers of each bank that a bucket on screen shows, in that bucket's colour.
+ *
+ * Why: the user asked for it (user, 2026-12-29: "i want to be able to jump the these groups... so i know they are in
+ * buckets... i want to see the buckets in there and see how they are connected").
+ */
+function paintBanks(): void {
+  document.querySelectorAll<HTMLElement>('.m524a-mod [data-m524-row^="ch:"]').forEach((channelRow) => {
+    const channel = +channelRow.dataset.m524Row!.slice(3), first = channel - ((channel - 1) % BANK_WIDTH);
+    const shown = banksShown.get((first - 1) / BANK_WIDTH);
+    channelRow.classList.toggle('m524-shown', !!shown);
+    channelRow.style.setProperty('--m524-bank', shown?.ink ?? 'transparent');
+    const title = `CHANNELS ${first}-${first + BANK_WIDTH - 1}: ${shown ? `on screen in a ${shown.domain} bucket` : 'not on screen'} (press: the console buckets to these channels)`;
+    channelRow.querySelectorAll('b').forEach((number) => { number.title = title; });
+  });
+}
+if (typeof window !== 'undefined') window.addEventListener('xtm-banks-on-screen', (banksEvent) => { banksShown = (banksEvent as CustomEvent).detail; paintBanks(); });
 
 
 /** One row of the glass: the number twice and its four dashes. */
@@ -39,7 +61,9 @@ function row(label: string, kind: 'ch' | 'sg', number: number): string {
   const picked = pick.n === number && pick.kind === kind ? ' m524-pick' : '';
   const dash = (className: string, lit: string | false | undefined, why: string) => `<i class="m524-d ${className}${lit ? ` m524-${lit}` : ''}" title="${escapeMarkup(why)}"></i>`;
   const who = kind === 'ch' ? `CH ${number}` : `SUB ${number}`;
-  return `<div class="m524-row${picked}" data-m524-row="${kind}:${number}">
+  // a module drawn later (its tab first shown) has its bank's colour from the start
+  const bankShown = kind === 'ch' ? banksShown.get(Math.floor((number - 1) / BANK_WIDTH)) : undefined;
+  return `<div class="m524-row${picked}${bankShown ? ' m524-shown' : ''}" data-m524-row="${kind}:${number}"${bankShown ? ` style="--m524-bank:${escapeMarkup(bankShown.ink)}"` : ''}>
     ${dash('m524-a', onFirstGroup && 'on', `${who}: GRP A (GCA ${pick.A}) ${onFirstGroup ? 'on it' : 'not on it'}`)}<b>${label}</b>${dash('m524-s', fader ? (on ? 'on' : 'mute') : false, `${who}: ${on ? 'ON' : 'MUTED'}`)}
     ${dash('m524-s2', solo && 'solo', `${who}: SOLO ${solo ? 'on' : 'off'}`)}<b>${label}</b>${dash('m524-b', onSecondGroup && 'on', `${who}: GRP B (GCA ${pick.B}) ${onSecondGroup ? 'on it' : 'not on it'}`)}
   </div>`;
@@ -87,6 +111,7 @@ export function m524aHtml(first: number): string {
 /** Draws every M524A on the page again (a key changed the pick or the number typed). */
 function redraw(): void {
   document.querySelectorAll<HTMLElement>('.m524a-mod[data-m524a]').forEach((module) => { module.outerHTML = m524aHtml(+module.dataset.m524a!); });
+  paintBanks();
 }
 
 /** Does what key `key` says. Why: the keys of every M524A go through here (one listener for the page). */
@@ -119,6 +144,15 @@ let wired = false;
 export function wireM524a(): void {
   if (wired) return;
   wired = true;
+  // a channel's number: the console buckets to its bank of eight
+  document.addEventListener('click', (clickEvent) => {
+    const channelRow = (clickEvent.target as Element | null)?.closest?.('.m524a-mod b')?.closest<HTMLElement>('[data-m524-row^="ch:"]');
+    if (!channelRow) return;
+    clickEvent.stopPropagation();
+    window.dispatchEvent(new CustomEvent('xtm-console-bank', { detail: { bank: Math.floor((+channelRow.dataset.m524Row!.slice(3) - 1) / BANK_WIDTH) } }));
+  }, true);
+  // the racks are drawn again as they turn: their numbers take the colours again
+  document.addEventListener('rack-pages', () => requestAnimationFrame(paintBanks));
   document.addEventListener('click', (clickEvent) => {
     const button = (clickEvent.target as Element | null)?.closest?.<HTMLElement>('.m524a-mod [data-m524]');
     if (!button || (button as HTMLButtonElement).disabled) return;

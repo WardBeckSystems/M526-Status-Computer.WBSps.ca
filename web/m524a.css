@@ -16,7 +16,7 @@
 .m524a-mod .m524-d.m524-on { background: #fff6e6; box-shadow: 0 0 3px #ffe9c4, 0 0 6px rgba(255, 220, 160, 0.6); }
 .m524a-mod .m524-d.m524-mute { background: #ff4a3d; box-shadow: 0 0 3px #ff3b2e, 0 0 6px rgba(255, 50, 30, 0.6); }
 .m524a-mod .m524-d.m524-solo { background: #ffc130; box-shadow: 0 0 3px #ffb300, 0 0 6px rgba(255, 180, 0, 0.6); }
-.m524a-mod .m524-pick > b { color: #fff; animation: m524-blink 0.8s steps(2, jump-none) infinite; }
+.m524a-mod .m524-pick > b { color: #fff; animation: m524-blink 1s ease-in-out infinite; }
 @keyframes m524-blink { 50% { opacity: 0.3; } }
 .m524a-mod .m524-keys, .m524a-mod .m524-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 4px; }
 .m524a-mod .m524-k {
@@ -31,10 +31,16 @@
 .m524a-mod .m524-cap { background: linear-gradient(180deg, #f4f2ea, #d5d2c3); color: #6a665b; box-shadow: inset 0 0 0 2px #706d62; }
 .m524a-mod .m524-k small { font-size: 0.75em; color: #8a8f96; }
 .m524a-mod .m524-lamp { align-self: center; justify-self: center; width: 10px; height: 10px; border-radius: 50%; background: #5e1d1b; box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f; }
-.m524a-mod .m524-lamp.lit { background: #ff3b30; box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f, 0 0 8px #ff3b30; }
+.m524a-mod .m524-lamp.lit { background: var(--health-dead, #ff3b30); box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f, 0 0 8px #ff3b30; }
 .m524a-mod .m524-win {
   margin: 0 6px; padding: 3px 4px; border-radius: 2px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 2px 4px;
   background: linear-gradient(135deg, #151518, #0b0b0d 50%, #121215); box-shadow: inset 0 0 0 1px #1b1c1f;
   font: 700 clamp(3px, 4.6cqi, 7px)/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #e2e4e8;
 }
 .m524a-mod .m524-win b { display: block; color: #ff4a3d; text-shadow: 0 0 3px rgba(255, 60, 40, 0.8); font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a channel number goes to its bank of eight; a bank on screen wears its bucket's colour (m524a.ts paintBanks) */
+.m524a-mod [data-m524-row^="ch:"] > b { cursor: pointer; justify-self: stretch; text-align: center; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.m524a-mod [data-m524-row^="ch:"] > b:hover { color: #fff; text-decoration: underline; }
+.m524a-mod .m524-shown > b { background: color-mix(in srgb, var(--m524-bank) 45%, transparent); color: #fff; }
+/* a blink stops for a user who asks for less motion (docs/MASTER-GUIDE.md) */
+@media (prefers-reduced-motion: reduce) { .m524a-mod .m524-pick > b { animation: none; } }
