@@ -39,6 +39,122 @@ The assignment computer: its glass, its keys and its keypad, from the user's dra
 - **The window:** SWITCHER SOURCE (the pick's source), MODE (the GCAs of A and B), PRE-SET (the number typed), CH/GRP.
 - Its keys write the console through the faders' client (POST /api/faders), as a fader's own keys do.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M526 Status Computer
+
+#### What it is for
+
+The M526 is a display: it shows which channels are in use, which are muted, and which buses they feed. Look at it before you go on the air and when a sound is missing.
+
+#### How it works
+
+The glass reads the state of the console from the Audio Tap. The column at the left has 48 channel numbers, the highest at the top. It shows 1 to 48, 49 to 96 or 97 to 128, with the bank that the console shows. A white number is assigned to a bus and on. A red number is assigned but off. A dark number is not assigned. The columns at the right light for the buses in use.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **CHANNEL** | Shows the state of each channel: white is on, red is muted, dark is not assigned. Click a number to see the whole signal path of that channel. |
+| 2 | **SPARE 1 to SPARE 4** | Have no function. They stay dark. |
+| 3 | **AUX 1 to AUX 8** | AUX 1 to AUX 4 light when a channel that is on sends to that bus. AUX 5 to AUX 8 always stay dark. |
+| 4 | **MSTR 1M, 2M, 1S, 2S** | 1M and 2M light when a channel is on that master. 1S and 2S light when a stereo channel is on it. |
+| 5 | **SUB 1 to SUB 8** | Light when a channel feeds the sub group. The number is red when the group is muted. |
+| 6 | **MIX BUS 1 to MIX BUS 8** | Light when a channel is on the GCA master with the same number. |
+
+#### How to find why a channel is silent
+
+1. Look for the number of the channel in the CHANNEL column.
+2. If it is red, push CH ON on its fader strip.
+3. If it is dark, push M1 and M2 on its routing face.
+4. If it is white, click the number.
+5. Follow the path in the window to the point where the sound stops.
+
+**Result:** The number is white, and the channel is in the mix.
+
+#### How to check the console before a show
+
+1. Look at the CHANNEL column: each channel that you need must be white.
+2. Look for red numbers in the SUB column.
+3. Make sure that 1M and 2M are lit.
+
+**Result:** All the channels of the show go to the two masters.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The number of your channel is not on the glass. | The glass shows another group of 48 channels. | Go to the bank of your channel with the keys of the M470B. |
+| You send to AUX 5 to AUX 8, but the lamps stay dark. | The display shows only aux buses 1 to 4. | Look at the masters of the M479 in the SUMMING bucket. |
+| The whole glass is dark. | The Audio Tap does not run, or no channel is assigned. | Start the Ward-Beck Audio Tap. |
+
+### M524A Computer Status Module
+
+#### What it is for
+
+The M524A shows the state of all channels and groups on one glass, and it lets you work a channel by its number. Use it when the channel is not on the screen: you type the number and push the key.
+
+#### How it works
+
+The glass has the eight sub groups and 48 channels. Each number has four marks: GRP A at the outer left, ON at the inner left, SOLO at the inner right and GRP B at the outer right. The ON mark is red when the channel is muted. To work a channel, type its number and push ENTER. The keys then act on that pick. All M524A modules share one pick.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Glass** | Shows SUB 8 to SUB 1 and 48 channels, with the marks GRP A, ON, SOLO and GRP B. Click a channel number to move the console to its bank. The number of the pick blinks. |
+| 2 | **S/OFF** | Turns off the SOLO of all channels. |
+| 3 | **CH/S** | Has no action. The state of the picked channel is always in the window. |
+| 4 | **S** | Turns the SOLO of the picked channel on or off. |
+| 5 | **Lamp** | Lights while a channel or a sub group is picked. |
+| 6 | **ENTER** | Picks the channel whose number you typed. |
+| 7 | **CH (red)** | Turns the picked channel or sub group on or off. |
+| 8 | **GRP B (red)** | Puts the picked channel on group B, or takes it off. |
+| 9 | **Window** | Shows SWITCHER SOURCE, MODE, PRE-SET and CH/GRP. MODE tells which GCA masters are group A and group B: at the start, 1 and 2. PRE-SET is the number that you type, and CH/GRP is the pick. |
+| 10 | **0 to 9** | Type a number of three digits at most. |
+| 11 | **CH** | Picks the channel whose number you typed. |
+| 12 | **SWR** | Has no action. |
+| 13 | **GRP A** | Puts the picked channel on group A, or takes it off. After a number from 1 to 8, it makes that GCA master group A. |
+| 14 | **CLR** | Clears the number that you typed. |
+| 15 | **GRP SUB/ADV** | Picks the sub group whose number you typed. With no number it goes to the next one. |
+| 16 | **GRP B/EXIT** | After a number from 1 to 8, it makes that GCA master group B. With no number it lets go of the pick. |
+
+#### How to mute channel 37 by its number
+
+1. Push 3, then 7.
+2. Push ENTER.
+3. Make sure that CH/GRP in the window shows 37.
+4. Push the red CH key.
+
+**Result:** The ON mark of channel 37 is red, and the channel is off.
+
+#### How to put a channel on a GCA master
+
+1. Push 3, then GRP A: GCA 3 is now group A.
+2. Push the number of the channel, then ENTER.
+3. Push GRP A.
+
+**Result:** The mark at the outer left of the channel lights.
+
+#### How to clear a SOLO that somebody left on
+
+1. Look at the SOLO marks on the glass.
+2. Push S/OFF.
+
+**Result:** All SOLO marks go out, and the masters carry the whole mix.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The red keys do nothing. | No channel is picked: the lamp is dark. | Type a number and push ENTER. |
+| The pick changes while you work. | Another M524A changed it. All of them share one pick. | Agree with the other operator, then pick your channel again. |
+| All keys are grey. | The Audio Tap does not answer. | Start the Ward-Beck Audio Tap on this computer. |
+<!-- /made:manual -->
+
 ## How to use
 
 <!-- made:use -->

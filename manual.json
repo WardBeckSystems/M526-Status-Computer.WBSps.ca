@@ -1,0 +1,259 @@
+{
+  "modules": [
+    {
+      "model": "M526",
+      "name": "Status Computer",
+      "purpose": "The M526 is a display: it shows which channels are in use, which are muted, and which buses they feed. Look at it before you go on the air and when a sound is missing.",
+      "works": "The glass reads the state of the console from the Audio Tap. The column at the left has 48 channel numbers, the highest at the top. It shows 1 to 48, 49 to 96 or 97 to 128, with the bank that the console shows. A white number is assigned to a bus and on. A red number is assigned but off. A dark number is not assigned. The columns at the right light for the buses in use.",
+      "controls": [
+        {
+          "name": "CHANNEL",
+          "does": "Shows the state of each channel: white is on, red is muted, dark is not assigned. Click a number to see the whole signal path of that channel.",
+          "match": [
+            ".m526-ch"
+          ]
+        },
+        {
+          "name": "SPARE 1 to SPARE 4",
+          "does": "Have no function. They stay dark.",
+          "match": [
+            "SPARE 1"
+          ]
+        },
+        {
+          "name": "AUX 1 to AUX 8",
+          "does": "AUX 1 to AUX 4 light when a channel that is on sends to that bus. AUX 5 to AUX 8 always stay dark.",
+          "match": [
+            "AUX 1"
+          ]
+        },
+        {
+          "name": "MSTR 1M, 2M, 1S, 2S",
+          "does": "1M and 2M light when a channel is on that master. 1S and 2S light when a stereo channel is on it.",
+          "match": [
+            "MASTER 1"
+          ]
+        },
+        {
+          "name": "SUB 1 to SUB 8",
+          "does": "Light when a channel feeds the sub group. The number is red when the group is muted.",
+          "match": [
+            "SUB 1"
+          ]
+        },
+        {
+          "name": "MIX BUS 1 to MIX BUS 8",
+          "does": "Light when a channel is on the GCA master with the same number.",
+          "match": [
+            "MIX BUS 1"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "find why a channel is silent",
+          "steps": [
+            "Look for the number of the channel in the CHANNEL column.",
+            "If it is red, push CH ON on its fader strip.",
+            "If it is dark, push M1 and M2 on its routing face.",
+            "If it is white, click the number.",
+            "Follow the path in the window to the point where the sound stops."
+          ],
+          "result": "The number is white, and the channel is in the mix."
+        },
+        {
+          "title": "check the console before a show",
+          "steps": [
+            "Look at the CHANNEL column: each channel that you need must be white.",
+            "Look for red numbers in the SUB column.",
+            "Make sure that 1M and 2M are lit."
+          ],
+          "result": "All the channels of the show go to the two masters."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The number of your channel is not on the glass.",
+          "cause": "The glass shows another group of 48 channels.",
+          "remedy": "Go to the bank of your channel with the keys of the M470B."
+        },
+        {
+          "sign": "You send to AUX 5 to AUX 8, but the lamps stay dark.",
+          "cause": "The display shows only aux buses 1 to 4.",
+          "remedy": "Look at the masters of the M479 in the SUMMING bucket."
+        },
+        {
+          "sign": "The whole glass is dark.",
+          "cause": "The Audio Tap does not run, or no channel is assigned.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    },
+    {
+      "model": "M524A",
+      "name": "Computer Status Module",
+      "purpose": "The M524A shows the state of all channels and groups on one glass, and it lets you work a channel by its number. Use it when the channel is not on the screen: you type the number and push the key.",
+      "works": "The glass has the eight sub groups and 48 channels. Each number has four marks: GRP A at the outer left, ON at the inner left, SOLO at the inner right and GRP B at the outer right. The ON mark is red when the channel is muted. To work a channel, type its number and push ENTER. The keys then act on that pick. All M524A modules share one pick.",
+      "controls": [
+        {
+          "name": "Glass",
+          "does": "Shows SUB 8 to SUB 1 and 48 channels, with the marks GRP A, ON, SOLO and GRP B. Click a channel number to move the console to its bank. The number of the pick blinks.",
+          "match": [
+            ".m524-glass"
+          ]
+        },
+        {
+          "name": "S/OFF",
+          "does": "Turns off the SOLO of all channels.",
+          "match": [
+            "[data-m524=\"soloff\"]"
+          ]
+        },
+        {
+          "name": "CH/S",
+          "does": "Has no action. The state of the picked channel is always in the window.",
+          "match": [
+            "[data-m524=\"status\"]"
+          ]
+        },
+        {
+          "name": "S",
+          "does": "Turns the SOLO of the picked channel on or off.",
+          "match": [
+            "[data-m524=\"solo\"]"
+          ]
+        },
+        {
+          "name": "Lamp",
+          "does": "Lights while a channel or a sub group is picked.",
+          "match": [
+            ".m524-lamp"
+          ]
+        },
+        {
+          "name": "ENTER",
+          "does": "Picks the channel whose number you typed.",
+          "match": [
+            "[data-m524=\"enter\"]"
+          ]
+        },
+        {
+          "name": "CH (red)",
+          "does": "Turns the picked channel or sub group on or off.",
+          "match": [
+            "[data-m524=\"on\"]"
+          ]
+        },
+        {
+          "name": "GRP B (red)",
+          "does": "Puts the picked channel on group B, or takes it off.",
+          "match": [
+            "[data-m524=\"b\"]"
+          ]
+        },
+        {
+          "name": "Window",
+          "does": "Shows SWITCHER SOURCE, MODE, PRE-SET and CH/GRP. MODE tells which GCA masters are group A and group B: at the start, 1 and 2. PRE-SET is the number that you type, and CH/GRP is the pick.",
+          "match": [
+            ".m524-win"
+          ]
+        },
+        {
+          "name": "0 to 9",
+          "does": "Type a number of three digits at most.",
+          "match": [
+            "0"
+          ]
+        },
+        {
+          "name": "CH",
+          "does": "Picks the channel whose number you typed.",
+          "match": [
+            "[data-m524=\"ch\"]"
+          ]
+        },
+        {
+          "name": "SWR",
+          "does": "Has no action.",
+          "match": [
+            "[data-m524=\"swr\"]"
+          ]
+        },
+        {
+          "name": "GRP A",
+          "does": "Puts the picked channel on group A, or takes it off. After a number from 1 to 8, it makes that GCA master group A.",
+          "match": [
+            "[data-m524=\"a\"]"
+          ]
+        },
+        {
+          "name": "CLR",
+          "does": "Clears the number that you typed.",
+          "match": [
+            "[data-m524=\"clr\"]"
+          ]
+        },
+        {
+          "name": "GRP SUB/ADV",
+          "does": "Picks the sub group whose number you typed. With no number it goes to the next one.",
+          "match": [
+            "[data-m524=\"sub\"]"
+          ]
+        },
+        {
+          "name": "GRP B/EXIT",
+          "does": "After a number from 1 to 8, it makes that GCA master group B. With no number it lets go of the pick.",
+          "match": [
+            "[data-m524=\"exit\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "mute channel 37 by its number",
+          "steps": [
+            "Push 3, then 7.",
+            "Push ENTER.",
+            "Make sure that CH/GRP in the window shows 37.",
+            "Push the red CH key."
+          ],
+          "result": "The ON mark of channel 37 is red, and the channel is off."
+        },
+        {
+          "title": "put a channel on a GCA master",
+          "steps": [
+            "Push 3, then GRP A: GCA 3 is now group A.",
+            "Push the number of the channel, then ENTER.",
+            "Push GRP A."
+          ],
+          "result": "The mark at the outer left of the channel lights."
+        },
+        {
+          "title": "clear a SOLO that somebody left on",
+          "steps": [
+            "Look at the SOLO marks on the glass.",
+            "Push S/OFF."
+          ],
+          "result": "All SOLO marks go out, and the masters carry the whole mix."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The red keys do nothing.",
+          "cause": "No channel is picked: the lamp is dark.",
+          "remedy": "Type a number and push ENTER."
+        },
+        {
+          "sign": "The pick changes while you work.",
+          "cause": "Another M524A changed it. All of them share one pick.",
+          "remedy": "Agree with the other operator, then pick your channel again."
+        },
+        {
+          "sign": "All keys are grey.",
+          "cause": "The Audio Tap does not answer.",
+          "remedy": "Start the Ward-Beck Audio Tap on this computer."
+        }
+      ]
+    }
+  ]
+}
