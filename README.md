@@ -109,9 +109,9 @@ The glass has the eight sub groups and 48 channels. Each number has four marks: 
 | 1 | **Glass** | Shows SUB 8 to SUB 1 and 48 channels, with the marks GRP A, ON, SOLO and GRP B. Click a channel number to move the console to its bank. The number of the pick blinks. |
 | 2 | **S/OFF** | Turns off the SOLO of all channels. |
 | 3 | **CH/S** | Has no action. The state of the picked channel is always in the window. |
-| 4 | **S** | Turns the SOLO of the picked channel on or off. While solo in place is on, the key reads SIP. |
-| 5 | **PFL** | Turns the pre-fader listen of the picked channel on or off. |
-| 6 | **AFL** | Turns the after-fader listen of the picked channel on or off. |
+| 4 | **S** | Turns the SOLO of the picked channel on or off. While solo in place is on, the key reads SIP. A tap leaves the key on. A hold keeps it on only while you hold it. |
+| 5 | **PFL** | Turns the pre-fader listen of the picked channel on or off. A tap leaves the key on. A hold keeps it on only while you hold it. |
+| 6 | **AFL** | Turns the after-fader listen of the picked channel on or off. A tap leaves the key on. A hold keeps it on only while you hold it. |
 | 7 | **S SAFE** | Turns SOLO SAFE of the picked channel on or off. |
 | 8 | **P/OFF** | Turns off the PFL and AFL of all channels. |
 | 9 | **Lamp** | Lights while a channel or a sub group is picked. |
