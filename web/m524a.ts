@@ -14,6 +14,9 @@
  * The keys: a number then `GRP A` (or `GRP B`) makes GCA number group A (B). A number then `CH` (or `ENTER`) picks that
  * channel, a number then `GRP SUB` that sub-group: its numbers blink. With a channel picked and nothing typed, `GRP A` /
  * `GRP B` put it on that group, or take it off; the red `CH` key turns its ON, `S` its SOLO; `S/OFF` turns every SOLO off.
+ * `PFL` (pre-fader listen) and `AFL` (after-fader listen) are the picked channel's listen keys, `S SAFE` its solo safe,
+ * and `P/OFF` takes every PFL and AFL out. While solo in place is on, `S` reads `SIP` and the glass says so. A TAP
+ * without the listen busses leaves PFL, AFL and `P/OFF` dead.
  * `CLR` clears the number, `ADV` (`GRP SUB`, nothing typed) steps to the next one; the keypad's `GRP B` with nothing
  * typed is `EXIT`: it lets go of the pick. The lower window: `SWITCHER SOURCE` (the pick's source), `MODE` (A number ·
  * B number), `PRE-SET` (the number typed), `CH/GRP` (the pick).
@@ -58,6 +61,8 @@ function row(label: string, kind: 'ch' | 'sg', number: number): string {
   const fader = !faders.online ? null : kind === 'ch' ? faders.ch(number) : faders.group(number);
   const gca = kind === 'ch' ? (fader as { gca?: number } | null)?.gca ?? 0 : 0;
   const onFirstGroup = !!gca && gca === pick.A, onSecondGroup = !!gca && gca === pick.B, on = fader?.on, solo = kind === 'ch' && !!(fader as { solo?: boolean } | null)?.solo;
+  const channel = kind === 'ch' && faders.online && faders.s.buses.pfl ? faders.ch(number) : null;
+  const listened = !!channel && (channel.pfl || channel.afl);
   const picked = pick.n === number && pick.kind === kind ? ' m524-pick' : '';
   const dash = (className: string, lit: string | false | undefined, why: string) => `<i class="m524-d ${className}${lit ? ` m524-${lit}` : ''}" title="${escapeMarkup(why)}"></i>`;
   const who = kind === 'ch' ? `CH ${number}` : `SUB ${number}`;
@@ -65,7 +70,7 @@ function row(label: string, kind: 'ch' | 'sg', number: number): string {
   const bankShown = kind === 'ch' ? banksShown.get(Math.floor((number - 1) / BANK_WIDTH)) : undefined;
   return `<div class="m524-row${picked}${bankShown ? ' m524-shown' : ''}" data-m524-row="${kind}:${number}"${bankShown ? ` style="--m524-bank:${escapeMarkup(bankShown.ink)}"` : ''}>
     ${dash('m524-a', onFirstGroup && 'on', `${who}: GRP A (GCA ${pick.A}) ${onFirstGroup ? 'on it' : 'not on it'}`)}<b>${label}</b>${dash('m524-s', fader ? (on ? 'on' : 'mute') : false, `${who}: ${on ? 'ON' : 'MUTED'}`)}
-    ${dash('m524-s2', solo && 'solo', `${who}: SOLO ${solo ? 'on' : 'off'}`)}<b>${label}</b>${dash('m524-b', onSecondGroup && 'on', `${who}: GRP B (GCA ${pick.B}) ${onSecondGroup ? 'on it' : 'not on it'}`)}
+    ${dash('m524-s2', solo ? 'solo' : listened && 'listen', `${who}: SOLO ${solo ? 'on' : 'off'}${listened ? ', on the PFL or AFL bus' : ''}`)}<b>${label}</b>${dash('m524-b', onSecondGroup && 'on', `${who}: GRP B (GCA ${pick.B}) ${onSecondGroup ? 'on it' : 'not on it'}`)}
   </div>`;
 }
 
@@ -82,6 +87,11 @@ export function m524aHtml(first: number): string {
     blocks.push(`<div class="m524-blk">${rows.join('')}</div>`);
   }
   const keyButton = (key: string, label: string, className = '', subLabel = '') => `<button type="button" class="m524-k ${className}" data-m524="${key}"${faders.online ? '' : ' disabled'}>${label}${subLabel ? `<small>${subLabel}</small>` : ''}</button>`;
+  const listenKey = (key: string, label: string, className: string) => {
+    const html = keyButton(key, label, className);
+    return faders.online && !faders.s.buses.pfl ? html.replace('<button ', '<button disabled title="This Audio Tap has no PFL / AFL busses: update it" ') : html;
+  };
+  const inPlace = faders.soloInPlace();
   const pickText = pick.n ? `${pick.kind === 'ch' ? 'CH' : 'SUB'} ${pick.n}` : '—';
   const source = pick.n && faders.online ? (pick.kind === 'ch' ? faders.ch(pick.n).label || faders.ch(pick.n).flow : faders.group(pick.n).label || faders.group(pick.n).flow) || 'NONE' : '—';
   return `<section class="wbs-mod m524a-mod" data-m524a="${from}" aria-label="M524A COMPUTER STATUS">
@@ -90,8 +100,10 @@ export function m524aHtml(first: number): string {
       <div class="m524-heads"><span>GRP A<br>ASSIGN</span><span>CH/S<br>STATUS</span><span>GRP B<br>ASSIGN</span></div>
       ${blocks.join('')}
     </div>
+    ${inPlace ? '<div class="m524-in-place" role="status">SOLO IN PLACE</div>' : ''}
     <div class="m524-keys">
-      ${keyButton('soloff', 'S/OFF', 'm524-amber')}${keyButton('status', 'CH/S', 'm524-white')}${keyButton('solo', 'S', 'm524-amber')}${keyButton('soloff', 'S/OFF', 'm524-amber')}
+      ${keyButton('soloff', 'S/OFF', 'm524-amber')}${keyButton('status', 'CH/S', 'm524-white')}${keyButton('solo', inPlace ? 'SIP' : 'S', inPlace ? 'm524-red' : 'm524-amber')}${keyButton('soloff', 'S/OFF', 'm524-amber')}
+      ${listenKey('pfl', 'PFL', 'm524-amber')}${listenKey('afl', 'AFL', 'm524-white')}${keyButton('safe', 'S SAFE', 'm524-white')}${listenKey('listenoff', 'P/OFF', 'm524-amber')}
       <i class="m524-lamp${pick.n ? ' lit' : ''}" title="${pick.n ? `picked: ${pickText}` : 'nothing picked'}"></i>${keyButton('enter', 'ENTER', 'm524-white')}${keyButton('on', 'CH', 'm524-red')}${keyButton('b', 'GRP B', 'm524-red')}
     </div>
     <div class="m524-win notranslate">
@@ -112,6 +124,15 @@ export function m524aHtml(first: number): string {
 function redraw(): void {
   document.querySelectorAll<HTMLElement>('.m524a-mod[data-m524a]').forEach((module) => { module.outerHTML = m524aHtml(+module.dataset.m524a!); });
   paintBanks();
+}
+
+/** Takes the PFL and AFL key of every channel out. */
+function allListenOff(): void {
+  for (let channelNumber = 1; channelNumber <= CHANNELS; channelNumber++) {
+    const fader = faders.ch(channelNumber);
+    if (fader.pfl) faders.set({ ch: channelNumber, pfl: false });
+    if (fader.afl) faders.set({ ch: channelNumber, afl: false });
+  }
 }
 
 /** Does what key `key` says. Why: the keys of every M524A go through here (one listener for the page). */
@@ -135,6 +156,9 @@ function press(key: string): void {
   else if (key === 'on') flip('on');
   else if (key === 'solo') { if (channel) faders.set({ ch: pick.n, solo: !channel.solo }); }
   else if (key === 'soloff') { for (let channelNumber = 1; channelNumber <= CHANNELS; channelNumber++) if (faders.ch(channelNumber).solo) faders.set({ ch: channelNumber, solo: false }); }
+  else if (key === 'pfl' || key === 'afl') { if (channel) faders.set({ ch: pick.n, [key]: !channel[key] }); }
+  else if (key === 'safe') { if (channel) faders.set({ ch: pick.n, solo_safe: !channel.solo_safe }); }
+  else if (key === 'listenoff') allListenOff();
   else if (key === 'swr' || key === 'status') { /* `SWR` and `CH/S` show the pick's source and status: drawn below */ }
   redraw();
 }

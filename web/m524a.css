@@ -16,6 +16,8 @@
 .m524a-mod .m524-d.m524-on { background: #fff6e6; box-shadow: 0 0 3px #ffe9c4, 0 0 6px rgba(255, 220, 160, 0.6); }
 .m524a-mod .m524-d.m524-mute { background: #ff4a3d; box-shadow: 0 0 3px #ff3b2e, 0 0 6px rgba(255, 50, 30, 0.6); }
 .m524a-mod .m524-d.m524-solo { background: #ffc130; box-shadow: 0 0 3px #ffb300, 0 0 6px rgba(255, 180, 0, 0.6); }
+.m524a-mod .m524-d.m524-listen { background: #4ade80; box-shadow: 0 0 3px #22c55e, 0 0 6px rgba(34, 197, 94, 0.6); }
+.m524a-mod .m524-in-place { margin: 0 4px; border-radius: 2px; background: #dc2626; color: #fff; text-align: center; font: 800 min(8cqi, 10px)/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif; }
 .m524a-mod .m524-pick > b { color: #fff; animation: m524-blink 1s ease-in-out infinite; }
 @keyframes m524-blink { 50% { opacity: 0.3; } }
 .m524a-mod .m524-keys, .m524a-mod .m524-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0 4px; }
