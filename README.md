@@ -3,11 +3,11 @@
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M526 Channel Status Module** | CHANNEL STATUS | [#faders](https://xtm.wbsps.ca/#faders) | [M526](https://github.com/WardBeckSystems/MODULES.COMPUTERS.M526) | [web](https://github.com/WardBeckSystems/Status.WBSps.ca/tree/main/web) |
+| **M526 Status Computer** | CHANNEL STATUS | [#faders](https://xtm.wbsps.ca/#faders) | [M526](https://github.com/WardBeckSystems/MODULES.COMPUTERS.M526) | [web](https://github.com/WardBeckSystems/Status.WBSps.ca/tree/main/web) |
 | **M524A Computer Status Module** | COMPUTER STATUS | [#fadersroute](https://xtm.wbsps.ca/#fadersroute) | [M524A](https://github.com/WardBeckSystems/MODULES.COMPUTERS.M524A-24V-Dual-Lamp-Relay-Power-Supply) | [web](https://github.com/WardBeckSystems/Status.WBSps.ca/tree/main/web) |
 <!-- /made:top -->
 
-Status.WBSps.ca holds the M526 of the Ward-Beck XTM: the display module of the archive (1987), a black glass with
+M526-Status-Computer.WBSps.ca holds the M526 of the Ward-Beck XTM: the display module of the archive (1987), a black glass with
 its numbers printed on it, each lit from behind.
 
 - **CHANNEL 48 … 1** down the left. A number lights when its channel is assigned (to MASTER 1, MASTER 2 or a SUB):
@@ -44,7 +44,7 @@ The assignment computer: its glass, its keys and its keypad, from the user's dra
 <!-- made:use -->
 Open the XTM at [#faders](https://xtm.wbsps.ca/#faders) and [#fadersroute](https://xtm.wbsps.ca/#fadersroute).
 
-**M526 Channel Status Module**
+**M526 Status Computer**
 
 1. WATCH a lit number: assigned and on.
 2. WATCH a red number: assigned and muted.

@@ -2,13 +2,13 @@
   "modules": [
     {
       "model": "M526",
-      "name": "Channel Status Module",
+      "name": "Status Computer",
       "does": "CHANNEL STATUS",
       "view": "faders",
       "archive": "M526",
       "from": null,
       "core": {
-        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "repo": "WardBeckSystems/M526-Status-Computer.WBSps.ca",
         "path": "web",
         "crate": null
       },
@@ -31,7 +31,7 @@
       "archive": "M524A",
       "from": null,
       "core": {
-        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "repo": "WardBeckSystems/M526-Status-Computer.WBSps.ca",
         "path": "web",
         "crate": null
       },
