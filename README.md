@@ -165,19 +165,7 @@ The glass has the eight sub groups and 48 channels. Each number has four marks: 
 <!-- made:use -->
 Open the XTM at [#faders](https://xtm.wbsps.ca/#faders) and [#fadersroute](https://xtm.wbsps.ca/#fadersroute).
 
-**M526 Status Computer**
-
-1. WATCH a lit number: assigned and on.
-2. WATCH a red number: assigned and muted.
-3. WATCH SUB and MSTR light for the bank.
-
-**M524A Computer Status Module**
-
-1. TYPE a number, then push GRP A.
-2. TYPE a channel number, then push CH.
-3. PUSH GRP A: the channel joins it.
-4. PUSH S to solo it, S/OFF for none.
-5. WATCH its dashes light on the glass.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 ## Ins and outs
