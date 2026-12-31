@@ -109,19 +109,23 @@ The glass has the eight sub groups and 48 channels. Each number has four marks: 
 | 1 | **Glass** | Shows SUB 8 to SUB 1 and 48 channels, with the marks GRP A, ON, SOLO and GRP B. Click a channel number to move the console to its bank. The number of the pick blinks. |
 | 2 | **S/OFF** | Turns off the SOLO of all channels. |
 | 3 | **CH/S** | Has no action. The state of the picked channel is always in the window. |
-| 4 | **S** | Turns the SOLO of the picked channel on or off. |
-| 5 | **Lamp** | Lights while a channel or a sub group is picked. |
-| 6 | **ENTER** | Picks the channel whose number you typed. |
-| 7 | **CH (red)** | Turns the picked channel or sub group on or off. |
-| 8 | **GRP B (red)** | Puts the picked channel on group B, or takes it off. |
-| 9 | **Window** | Shows SWITCHER SOURCE, MODE, PRE-SET and CH/GRP. MODE tells which GCA masters are group A and group B: at the start, 1 and 2. PRE-SET is the number that you type, and CH/GRP is the pick. |
-| 10 | **0 to 9** | Type a number of three digits at most. |
-| 11 | **CH** | Picks the channel whose number you typed. |
-| 12 | **SWR** | Has no action. |
-| 13 | **GRP A** | Puts the picked channel on group A, or takes it off. After a number from 1 to 8, it makes that GCA master group A. |
-| 14 | **CLR** | Clears the number that you typed. |
-| 15 | **GRP SUB/ADV** | Picks the sub group whose number you typed. With no number it goes to the next one. |
-| 16 | **GRP B/EXIT** | After a number from 1 to 8, it makes that GCA master group B. With no number it lets go of the pick. |
+| 4 | **S** | Turns the SOLO of the picked channel on or off. While solo in place is on, the key reads SIP. |
+| 5 | **PFL** | Turns the pre-fader listen of the picked channel on or off. |
+| 6 | **AFL** | Turns the after-fader listen of the picked channel on or off. |
+| 7 | **S SAFE** | Turns SOLO SAFE of the picked channel on or off. |
+| 8 | **P/OFF** | Turns off the PFL and AFL of all channels. |
+| 9 | **Lamp** | Lights while a channel or a sub group is picked. |
+| 10 | **ENTER** | Picks the channel whose number you typed. |
+| 11 | **CH (red)** | Turns the picked channel or sub group on or off. |
+| 12 | **GRP B (red)** | Puts the picked channel on group B, or takes it off. |
+| 13 | **Window** | Shows SWITCHER SOURCE, MODE, PRE-SET and CH/GRP. MODE tells which GCA masters are group A and group B: at the start, 1 and 2. PRE-SET is the number that you type, and CH/GRP is the pick. |
+| 14 | **0 to 9** | Type a number of three digits at most. |
+| 15 | **CH** | Picks the channel whose number you typed. |
+| 16 | **SWR** | Has no action. |
+| 17 | **GRP A** | Puts the picked channel on group A, or takes it off. After a number from 1 to 8, it makes that GCA master group A. |
+| 18 | **CLR** | Clears the number that you typed. |
+| 19 | **GRP SUB/ADV** | Picks the sub group whose number you typed. With no number it goes to the next one. |
+| 20 | **GRP B/EXIT** | After a number from 1 to 8, it makes that GCA master group B. With no number it lets go of the pick. |
 
 #### How to mute channel 37 by its number
 

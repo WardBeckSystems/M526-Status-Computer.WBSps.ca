@@ -118,9 +118,37 @@
         },
         {
           "name": "S",
-          "does": "Turns the SOLO of the picked channel on or off.",
+          "does": "Turns the SOLO of the picked channel on or off. While solo in place is on, the key reads SIP.",
           "match": [
             "[data-m524=\"solo\"]"
+          ]
+        },
+        {
+          "name": "PFL",
+          "does": "Turns the pre-fader listen of the picked channel on or off.",
+          "match": [
+            "[data-m524=\"pfl\"]"
+          ]
+        },
+        {
+          "name": "AFL",
+          "does": "Turns the after-fader listen of the picked channel on or off.",
+          "match": [
+            "[data-m524=\"afl\"]"
+          ]
+        },
+        {
+          "name": "S SAFE",
+          "does": "Turns SOLO SAFE of the picked channel on or off.",
+          "match": [
+            "[data-m524=\"safe\"]"
+          ]
+        },
+        {
+          "name": "P/OFF",
+          "does": "Turns off the PFL and AFL of all channels.",
+          "match": [
+            "[data-m524=\"listenoff\"]"
           ]
         },
         {
