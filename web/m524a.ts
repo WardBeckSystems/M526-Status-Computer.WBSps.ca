@@ -167,7 +167,7 @@ function press(key: string): void {
 
 /**
  * Gives the held key of the S, PFL or AFL key under `target`, for the picked channel; null for any other key, a dead key
- * and no channel picked. Why: a tap latches and a hold is momentary, as on the strip (XTM issue 405). The module is
+ * and no channel picked. Why: a tap latches and a hold is momentary, as on the strip (XTM (Ward-Beck XTM console) issue 405). The module is
  * drawn again at each change; the release still finds its key, because the rule keeps the key and not the element.
  */
 function heldKeyAt(target: Element): HeldKey | null {
