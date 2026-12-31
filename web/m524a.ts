@@ -16,7 +16,8 @@
  * `GRP B` put it on that group, or take it off; the red `CH` key turns its ON, `S` its SOLO; `S/OFF` turns every SOLO off.
  * `PFL` (pre-fader listen) and `AFL` (after-fader listen) are the picked channel's listen keys, `S SAFE` its solo safe,
  * and `P/OFF` takes every PFL and AFL out. While solo in place is on, `S` reads `SIP` and the glass says so. A TAP
- * without the listen busses leaves PFL, AFL and `P/OFF` dead.
+ * without the listen busses leaves PFL, AFL and `P/OFF` dead. `S`, `PFL` and `AFL` are held keys: a tap leaves the key
+ * on, a hold is on only while held (src/core/tap-or-hold.ts).
  * `CLR` clears the number, `ADV` (`GRP SUB`, nothing typed) steps to the next one; the keypad's `GRP B` with nothing
  * typed is `EXIT`: it lets go of the pick. The lower window: `SWITCHER SOURCE` (the pick's source), `MODE` (A number ·
  * B number), `PRE-SET` (the number typed), `CH/GRP` (the pick).
@@ -25,6 +26,8 @@
  */
 
 import { faders, CHANNELS } from '../../SUB MODULE - Faders.WBSps.ca/web/faders';
+import { listenKey as stripListenKey } from '../../SUB MODULE - Faders.WBSps.ca/web/listen-keys';
+import { tapOrHold, type HeldKey } from '../../src/core/tap-or-hold';
 import { GLASS, glassStart } from './m526';
 import { escapeMarkup } from '../../src/core/escape-markup';
 
@@ -154,13 +157,23 @@ function press(key: string): void {
   else if (key === 'b') assignGroup('B');
   else if (key === 'exit') { if (pick.typed) assignGroup('B'); else pick.n = 0; }
   else if (key === 'on') flip('on');
-  else if (key === 'solo') { if (channel) faders.set({ ch: pick.n, solo: !channel.solo }); }
   else if (key === 'soloff') { for (let channelNumber = 1; channelNumber <= CHANNELS; channelNumber++) if (faders.ch(channelNumber).solo) faders.set({ ch: channelNumber, solo: false }); }
-  else if (key === 'pfl' || key === 'afl') { if (channel) faders.set({ ch: pick.n, [key]: !channel[key] }); }
   else if (key === 'safe') { if (channel) faders.set({ ch: pick.n, solo_safe: !channel.solo_safe }); }
   else if (key === 'listenoff') allListenOff();
+  else if (key === 'solo' || key === 'pfl' || key === 'afl') return; // held keys: heldKeyAt, below
   else if (key === 'swr' || key === 'status') { /* `SWR` and `CH/S` show the pick's source and status: drawn below */ }
   redraw();
+}
+
+/**
+ * Gives the held key of the S, PFL or AFL key under `target`, for the picked channel; null for any other key, a dead key
+ * and no channel picked. Why: a tap latches and a hold is momentary, as on the strip (XTM issue 405). The module is
+ * drawn again at each change; the release still finds its key, because the rule keeps the key and not the element.
+ */
+function heldKeyAt(target: Element): HeldKey | null {
+  const button = target.closest<HTMLButtonElement>('.m524a-mod [data-m524]');
+  if (!button || button.disabled || pick.kind !== 'ch' || !pick.n) return null;
+  return stripListenKey(pick.n, button.dataset.m524!, redraw);
 }
 
 let wired = false;
@@ -168,6 +181,8 @@ let wired = false;
 export function wireM524a(): void {
   if (wired) return;
   wired = true;
+  // before the click listeners below: the held keys stop their own clicks
+  tapOrHold(document, heldKeyAt);
   // a channel's number: the console buckets to its bank of eight
   document.addEventListener('click', (clickEvent) => {
     const channelRow = (clickEvent.target as Element | null)?.closest?.('.m524a-mod b')?.closest<HTMLElement>('[data-m524-row^="ch:"]');
