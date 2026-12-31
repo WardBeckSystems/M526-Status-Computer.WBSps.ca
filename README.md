@@ -35,7 +35,8 @@ The assignment computer: its glass, its keys and its keypad, from the user's dra
   - CH/S STATUS (the inner dashes): left white = ON, red = muted; right amber = SOLO.
 - **The keys:** a number then CH (or ENTER) picks a channel, a number then GRP SUB a sub-group; its numbers blink. Then
   GRP A / GRP B put the channel on that GCA or take it off, the red CH key turns it on or off, S solos it, S/OFF turns
-  every solo off. CLR clears the number, ADV steps to the next, EXIT lets go.
+  every solo off. PFL, AFL and S SAFE work the picked channel's listen and solo safe keys, and P/OFF takes every PFL and
+  AFL off. While solo in place is on, S reads SIP and the glass says SOLO IN PLACE. CLR clears the number, ADV steps to the next, EXIT lets go.
 - **The window:** SWITCHER SOURCE (the pick's source), MODE (the GCAs of A and B), PRE-SET (the number typed), CH/GRP.
 - Its keys write the console through the faders' client (POST /api/faders), as a fader's own keys do.
 
