@@ -6,89 +6,90 @@
    "unit": "api",
    "status": "skipped",
    "why": "--no-api",
-   "date": "2026-12-28T10:06:13Z",
-   "fingerprint": "d9da44bcc9292d37ff475c8f016bdf4ba1458ab1e441ac35368e4b26ad7565b2",
-   "shellCommit": "79035fb45620088712e332b8bd3c509efa43c865",
-   "moduleCommit": "5bbe7792d0bc5732333aca387f62636daa0ae323",
+   "date": "2026-12-31T23:27:17Z",
+   "fingerprint": "b5dc3a14694f2e4093663bc3cb2f6a2c039523952b54c90dd8d8ab5bd954d1e5",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "14ba6acc5da9dc7831648d8a883668d5d7f7f3e1",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "39e36073a2a4"
+   "dependencies": "47c32b68fc16"
   },
   "checks": {
    "format": 1,
    "unit": "checks",
    "status": "skipped",
    "why": "none listed",
-   "date": "2026-12-28T10:06:13Z",
-   "fingerprint": "d9da44bcc9292d37ff475c8f016bdf4ba1458ab1e441ac35368e4b26ad7565b2",
-   "shellCommit": "79035fb45620088712e332b8bd3c509efa43c865",
-   "moduleCommit": "5bbe7792d0bc5732333aca387f62636daa0ae323",
+   "date": "2026-12-31T23:44:43Z",
+   "fingerprint": "b5dc3a14694f2e4093663bc3cb2f6a2c039523952b54c90dd8d8ab5bd954d1e5",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "14ba6acc5da9dc7831648d8a883668d5d7f7f3e1",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "39e36073a2a4"
+   "dependencies": "47c32b68fc16"
   },
   "golden": {
    "format": 1,
    "unit": "golden",
    "status": "pass",
    "why": "2 view(s) as stored",
-   "date": "2026-12-28T10:06:13Z",
-   "fingerprint": "d9da44bcc9292d37ff475c8f016bdf4ba1458ab1e441ac35368e4b26ad7565b2",
-   "shellCommit": "79035fb45620088712e332b8bd3c509efa43c865",
-   "moduleCommit": "5bbe7792d0bc5732333aca387f62636daa0ae323",
+   "date": "2026-12-31T23:44:43Z",
+   "fingerprint": "b5dc3a14694f2e4093663bc3cb2f6a2c039523952b54c90dd8d8ab5bd954d1e5",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "14ba6acc5da9dc7831648d8a883668d5d7f7f3e1",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "39e36073a2a4"
+   "dependencies": "47c32b68fc16"
   },
   "links": {
    "format": 1,
    "unit": "links",
    "status": "pass",
-   "why": "4 pages, 21 links, external skipped",
-   "date": "2026-12-28T10:06:13Z",
-   "fingerprint": "d9da44bcc9292d37ff475c8f016bdf4ba1458ab1e441ac35368e4b26ad7565b2",
-   "shellCommit": "79035fb45620088712e332b8bd3c509efa43c865",
-   "moduleCommit": "5bbe7792d0bc5732333aca387f62636daa0ae323",
+   "why": "4 pages (built-in check: relative paths; no anchors, no outside hosts)",
+   "date": "2026-12-31T23:44:43Z",
+   "fingerprint": "b5dc3a14694f2e4093663bc3cb2f6a2c039523952b54c90dd8d8ab5bd954d1e5",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "14ba6acc5da9dc7831648d8a883668d5d7f7f3e1",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "39e36073a2a4"
+   "dependencies": "47c32b68fc16"
   },
   "rust": {
    "format": 1,
    "unit": "rust",
    "status": "skipped",
    "why": "--no-rust",
-   "date": "2026-12-28T10:06:13Z",
-   "fingerprint": "d9da44bcc9292d37ff475c8f016bdf4ba1458ab1e441ac35368e4b26ad7565b2",
-   "shellCommit": "79035fb45620088712e332b8bd3c509efa43c865",
-   "moduleCommit": "5bbe7792d0bc5732333aca387f62636daa0ae323",
+   "date": "2026-12-31T23:27:17Z",
+   "fingerprint": "b5dc3a14694f2e4093663bc3cb2f6a2c039523952b54c90dd8d8ab5bd954d1e5",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "14ba6acc5da9dc7831648d8a883668d5d7f7f3e1",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "39e36073a2a4"
+   "dependencies": "47c32b68fc16"
   }
  },
  "sets": {
-  "39e36073a2a4": [
+  "47c32b68fc16": [
    "SUB MODULE - Status.WBSps.ca/.github/workflows/links.yml",
    "SUB MODULE - Status.WBSps.ca/LICENSE",
    "SUB MODULE - Status.WBSps.ca/NOTICE",
    "SUB MODULE - Status.WBSps.ca/README.md",
    "SUB MODULE - Status.WBSps.ca/TEST.md",
+   "SUB MODULE - Status.WBSps.ca/manual.json",
    "SUB MODULE - Status.WBSps.ca/midi/README.md",
    "SUB MODULE - Status.WBSps.ca/midi/profile.json",
    "SUB MODULE - Status.WBSps.ca/module-interface.json",
