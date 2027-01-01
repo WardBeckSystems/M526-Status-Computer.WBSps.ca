@@ -104,7 +104,7 @@
         },
         {
           "name": "S/OFF",
-          "does": "Turns off the SOLO of all channels.",
+          "does": "SOLO CLEAR. Turns off the SOLO, the PFL and the AFL of all channels with one press. The key is lit while one of them is on. Its tooltip names the channels. SOLO SAFE and the mode of SOLO do not change.",
           "match": [
             "[data-m524=\"soloff\"]"
           ]
@@ -146,7 +146,7 @@
         },
         {
           "name": "P/OFF",
-          "does": "Turns off the PFL and AFL of all channels.",
+          "does": "Turns off the PFL and AFL of all channels. A SOLO stays on. The key is lit while a PFL or an AFL is on.",
           "match": [
             "[data-m524=\"listenoff\"]"
           ]

@@ -31,6 +31,8 @@
 .m524a-mod .m524-white { background: linear-gradient(180deg, #f7f6ef, #ebe9de 50%, #d2cfc0); color: #615d52; }
 .m524a-mod .m524-red { background: linear-gradient(180deg, #ef5350, #d32f2f 45%, #9a1b1b); color: #3e2723; }
 .m524a-mod .m524-cap { background: linear-gradient(180deg, #f4f2ea, #d5d2c3); color: #6a665b; box-shadow: inset 0 0 0 2px #706d62; }
+/* A clear key that has something to clear (S/OFF, P/OFF): a ring of light around the cap. */
+.m524a-mod .m524-k.m524-lit { box-shadow: 0 0 0 2px #fff3c4, 0 0 9px 2px #ffb300; }
 .m524a-mod .m524-k small { font-size: 0.75em; color: #8a8f96; }
 .m524a-mod .m524-lamp { align-self: center; justify-self: center; width: 10px; height: 10px; border-radius: 50%; background: #5e1d1b; box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f; }
 .m524a-mod .m524-lamp.lit { background: var(--health-dead, #ff3b30); box-shadow: 0 0 0 3px #eceae0, 0 0 0 4px #9e9b8f, 0 0 8px #ff3b30; }
