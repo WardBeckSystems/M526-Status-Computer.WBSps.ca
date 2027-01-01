@@ -34,9 +34,10 @@ The assignment computer: its glass, its keys and its keypad, from the user's dra
     for the GCA" (user, 2026-12-19). A and B are two of the eight GCAs, set on the keypad (number, then GRP A).
   - CH/S STATUS (the inner dashes): left white = ON, red = muted; right amber = SOLO.
 - **The keys:** a number then CH (or ENTER) picks a channel, a number then GRP SUB a sub-group; its numbers blink. Then
-  GRP A / GRP B put the channel on that GCA or take it off, the red CH key turns it on or off, S solos it, S/OFF turns
-  every solo off. PFL, AFL and S SAFE work the picked channel's listen and solo safe keys, and P/OFF takes every PFL and
-  AFL off. While solo in place is on, S reads SIP and the glass says SOLO IN PLACE. CLR clears the number, ADV steps to the next, EXIT lets go.
+  GRP A / GRP B put the channel on that GCA or take it off, the red CH key turns it on or off, S solos it, S/OFF is
+  SOLO CLEAR: it turns every SOLO, PFL and AFL off with one action of the Tap. PFL, AFL and S SAFE work the picked
+  channel's listen and solo safe keys, and P/OFF takes every PFL and AFL off. S/OFF and P/OFF are lit while they have
+  something to turn off, and their tooltips name the channels. While solo in place is on, S reads SIP and the glass says SOLO IN PLACE. CLR clears the number, ADV steps to the next, EXIT lets go.
 - **The window:** SWITCHER SOURCE (the pick's source), MODE (the GCAs of A and B), PRE-SET (the number typed), CH/GRP.
 - Its keys write the console through the faders' client (POST /api/faders), as a fader's own keys do.
 
@@ -107,13 +108,13 @@ The glass has the eight sub groups and 48 channels. Each number has four marks: 
 | No. | Control | What it does |
 |---|---|---|
 | 1 | **Glass** | Shows SUB 8 to SUB 1 and 48 channels, with the marks GRP A, ON, SOLO and GRP B. Click a channel number to move the console to its bank. The number of the pick blinks. |
-| 2 | **S/OFF** | Turns off the SOLO of all channels. |
+| 2 | **S/OFF** | SOLO CLEAR. Turns off the SOLO, the PFL and the AFL of all channels with one press. The key is lit while one of them is on. Its tooltip names the channels. SOLO SAFE and the mode of SOLO do not change. |
 | 3 | **CH/S** | Has no action. The state of the picked channel is always in the window. |
 | 4 | **S** | Turns the SOLO of the picked channel on or off. While solo in place is on, the key reads SIP. A tap leaves the key on. A hold keeps it on only while you hold it. |
 | 5 | **PFL** | Turns the pre-fader listen of the picked channel on or off. A tap leaves the key on. A hold keeps it on only while you hold it. |
 | 6 | **AFL** | Turns the after-fader listen of the picked channel on or off. A tap leaves the key on. A hold keeps it on only while you hold it. |
 | 7 | **S SAFE** | Turns SOLO SAFE of the picked channel on or off. |
-| 8 | **P/OFF** | Turns off the PFL and AFL of all channels. |
+| 8 | **P/OFF** | Turns off the PFL and AFL of all channels. A SOLO stays on. The key is lit while a PFL or an AFL is on. |
 | 9 | **Lamp** | Lights while a channel or a sub group is picked. |
 | 10 | **ENTER** | Picks the channel whose number you typed. |
 | 11 | **CH (red)** | Turns the picked channel or sub group on or off. |
@@ -244,7 +245,8 @@ This repository has no API of its own. Its faces use the API of the faders
 | `GET /api/faders` | none | M526 and M524A read channels and sub-groups |
 | `POST /api/faders` | `{"ch": 1, "gca": 1}` (`0` takes the channel off its group) | M524A, GRP A and GRP B |
 | `POST /api/faders` | `{"ch": 1, "on": false}` or `{"group": 1, "on": false}` | M524A, red CH |
-| `POST /api/faders` | `{"ch": 1, "solo": true}` | M524A, S and S/OFF |
+| `POST /api/faders` | `{"ch": 1, "solo": true}` | M524A, S |
+| `POST /api/faders` | `{"listen_clear": true}` | M524A, S/OFF (an older Tap refuses it: the keys then go out one by one) |
 
 The keys SWR and CH/S of the M524A change nothing. The window shows the source and the state at all times.
 

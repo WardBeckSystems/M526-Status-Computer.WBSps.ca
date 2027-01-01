@@ -13,7 +13,8 @@
  * says its own state.
  * The keys: a number then `GRP A` (or `GRP B`) makes GCA number group A (B). A number then `CH` (or `ENTER`) picks that
  * channel, a number then `GRP SUB` that sub-group: its numbers blink. With a channel picked and nothing typed, `GRP A` /
- * `GRP B` put it on that group, or take it off; the red `CH` key turns its ON, `S` its SOLO; `S/OFF` turns every SOLO off.
+ * `GRP B` put it on that group, or take it off; the red `CH` key turns its ON, `S` its SOLO; `S/OFF` is SOLO CLEAR: it puts
+ * every SOLO, PFL and AFL out with one action of the Tap, and is lit while one of them is on (XTM (Ward-Beck XTM console) issue 404).
  * `PFL` (pre-fader listen) and `AFL` (after-fader listen) are the picked channel's listen keys, `S SAFE` its solo safe,
  * and `P/OFF` takes every PFL and AFL out. While solo in place is on, `S` reads `SIP` and the glass says so. A TAP
  * without the listen busses leaves PFL, AFL and `P/OFF` dead. `S`, `PFL` and `AFL` are held keys: a tap leaves the key
@@ -27,6 +28,7 @@
 
 import { faders, CHANNELS } from '../../SUB MODULE - Faders.WBSps.ca/web/faders';
 import { listenKey as stripListenKey } from '../../SUB MODULE - Faders.WBSps.ca/web/listen-keys';
+import { clearKeyName } from '../../SUB MODULE - Faders.WBSps.ca/web/listen-clear';
 import { tapOrHold, type HeldKey } from '../../src/core/tap-or-hold';
 import { GLASS, glassStart } from './m526';
 import { escapeMarkup } from '../../src/core/escape-markup';
@@ -95,6 +97,12 @@ export function m524aHtml(first: number): string {
     return faders.online && !faders.s.buses.pfl ? html.replace('<button ', '<button disabled title="This Audio Tap has no PFL / AFL busses: update it" ') : html;
   };
   const inPlace = faders.soloInPlace();
+  // The two clear keys are lamps too: S/OFF while any SOLO, PFL or AFL is on, P/OFF while any PFL or AFL is on. Each
+  // says which channels in its name (XTM issue 404).
+  const keysLit = faders.listenKeysLit();
+  const named = (html: string, lit: boolean, name: string) => (html.includes(' title="') ? html : html.replace('<button ', `<button aria-label="${escapeMarkup(name)}" title="${escapeMarkup(name)}" `)).replace('class="m524-k ', `class="m524-k ${lit ? 'm524-lit ' : ''}`);
+  const soloOff = named(keyButton('soloff', 'S/OFF', 'm524-amber'), keysLit.any, faders.clearKeyName('S/OFF'));
+  const listenOff = named(listenKey('listenoff', 'P/OFF', 'm524-amber'), keysLit.beforeFader.length + keysLit.afterFader.length > 0, clearKeyName('P/OFF', { ...keysLit, solo: [] }, inPlace));
   const pickText = pick.n ? `${pick.kind === 'ch' ? 'CH' : 'SUB'} ${pick.n}` : '—';
   const source = pick.n && faders.online ? (pick.kind === 'ch' ? faders.ch(pick.n).label || faders.ch(pick.n).flow : faders.group(pick.n).label || faders.group(pick.n).flow) || 'NONE' : '—';
   return `<section class="wbs-mod m524a-mod" data-m524a="${from}" aria-label="M524A COMPUTER STATUS">
@@ -105,8 +113,8 @@ export function m524aHtml(first: number): string {
     </div>
     ${inPlace ? '<div class="m524-in-place" role="status">SOLO IN PLACE</div>' : ''}
     <div class="m524-keys">
-      ${keyButton('soloff', 'S/OFF', 'm524-amber')}${keyButton('status', 'CH/S', 'm524-white')}${keyButton('solo', inPlace ? 'SIP' : 'S', inPlace ? 'm524-red' : 'm524-amber')}${keyButton('soloff', 'S/OFF', 'm524-amber')}
-      ${listenKey('pfl', 'PFL', 'm524-amber')}${listenKey('afl', 'AFL', 'm524-white')}${keyButton('safe', 'S SAFE', 'm524-white')}${listenKey('listenoff', 'P/OFF', 'm524-amber')}
+      ${soloOff}${keyButton('status', 'CH/S', 'm524-white')}${keyButton('solo', inPlace ? 'SIP' : 'S', inPlace ? 'm524-red' : 'm524-amber')}${soloOff}
+      ${listenKey('pfl', 'PFL', 'm524-amber')}${listenKey('afl', 'AFL', 'm524-white')}${keyButton('safe', 'S SAFE', 'm524-white')}${listenOff}
       <i class="m524-lamp${pick.n ? ' lit' : ''}" title="${pick.n ? `picked: ${pickText}` : 'nothing picked'}"></i>${keyButton('enter', 'ENTER', 'm524-white')}${keyButton('on', 'CH', 'm524-red')}${keyButton('b', 'GRP B', 'm524-red')}
     </div>
     <div class="m524-win notranslate">
@@ -157,7 +165,7 @@ function press(key: string): void {
   else if (key === 'b') assignGroup('B');
   else if (key === 'exit') { if (pick.typed) assignGroup('B'); else pick.n = 0; }
   else if (key === 'on') flip('on');
-  else if (key === 'soloff') { for (let channelNumber = 1; channelNumber <= CHANNELS; channelNumber++) if (faders.ch(channelNumber).solo) faders.set({ ch: channelNumber, solo: false }); }
+  else if (key === 'soloff') void faders.clearListenKeys().then(redraw); // SOLO CLEAR: the lamp follows the Tap, never the press
   else if (key === 'safe') { if (channel) faders.set({ ch: pick.n, solo_safe: !channel.solo_safe }); }
   else if (key === 'listenoff') allListenOff();
   else if (key === 'solo' || key === 'pfl' || key === 'afl') return; // held keys: heldKeyAt, below
@@ -167,7 +175,7 @@ function press(key: string): void {
 
 /**
  * Gives the held key of the S, PFL or AFL key under `target`, for the picked channel; null for any other key, a dead key
- * and no channel picked. Why: a tap latches and a hold is momentary, as on the strip (XTM (Ward-Beck XTM console) issue 405). The module is
+ * and no channel picked. Why: a tap latches and a hold is momentary, as on the strip (XTM issue 405). The module is
  * drawn again at each change; the release still finds its key, because the rule keeps the key and not the element.
  */
 function heldKeyAt(target: Element): HeldKey | null {
